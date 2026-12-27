@@ -8,7 +8,7 @@ tags:
 - Signal Processing
 status: Ongoing
 summary: A digital oscilloscope I built with a Raspberry Pi Pico 2.
-intro: PicoScope is a single-channel oscilloscope I built with a Raspberry Pi Pico 2 and a Python desktop application.
+intro: PicoScope is a single-channel digital oscilloscope that uses a Raspberry Pi Pico 2 for signal acquisition and triggering, and a Python interface for visualization and analysis.
 source: https://github.com/aidanwl/PicoScope
 files:
 - label: Original plot · Aug 24, 2026
@@ -17,8 +17,12 @@ files:
   href: /assets/picoscope/waveform_2026-08-24_21-04-07.csv
 ---
 
-I wanted to understand how an oscilloscope keeps a repeating signal steady on screen. If each capture starts at a different point in the cycle, the trace appears to slide across the display. I wrote a rising-edge trigger in C++ that aligns captures at the point where the voltage rises through 1.65 V. A circular buffer retains earlier readings from the Pico’s 12-bit ADC so the display can show what led up to the crossing.
+In the summer of 2026, I wanted to learn more about signal processing, a field I had very little exposure to. I was particularly interested in how analog signals could be sampled, represented digitally, and analyzed. Having spent the previous year using oscilloscopes in my labs at Cooper, I thought building one would be a natural way to explore these concepts. The project also gave me a chance to build on the low-level programming skills I was developing in the Autonomy Lab.
 
-The Pico sends each 1,000-sample capture over USB to the Python application. There I can adjust the sampling rate, measure frequency and RMS voltage, and save a trace with its raw samples. The application also uses NumPy’s FFT to display the frequency spectrum.
+One feature I particularly wanted to implement was triggering, which allows periodic waveforms to appear stationary on the display. I developed firmware in C++ to sample analog signals at configurable rates using the RP2350’s onboard 12-bit ADC. Then, I implemented rising-edge triggering to align successive captures at a consistent voltage crossing and used a 1,000-sample circular buffer to preserve data preceding the trigger event. This allows the user to adjust how much of the waveform is captured before and after the trigger.
 
-Both the frequency reading and the spectrum depend on the time between samples, so I timed 10,000 ADC readings with USB transfer and plotting disabled. At a requested 100,000 samples per second, I measured about 83,300. Reading the ADC and running the loop added roughly 2 µs to each programmed 10 µs delay.
+Once a waveform is captured, the Pico transmits the samples over USB to a Python interface I developed to analyze signals in both the time and frequency domains. The interface converts raw ADC readings into voltages and displays the waveform in real time using Matplotlib. To examine the frequency components of the signal, I used NumPy’s Fast Fourier Transform (FFT) to compute its magnitude spectrum. I also implemented automatic measurements of signal characteristics such as frequency, RMS voltage, and peak-to-peak voltage. I’m currently working on moving spectral analysis onto the RP2350 by implementing a radix-2 FFT in C++.
+
+Since accurate frequency measurements depend on the sampling rate, I tested how closely the Pico's actual sampling rate matched the requested rate by timing the acquisition of 10,000 samples at four different rates, ranging from 1 kS/s to 100 kS/s. Through this experiment, I found that each sample took approximately 2 µs longer to acquire than expected. While this difference was negligible at lower sampling rates, it became more noticeable at higher rates. For example, when configured to capture 100,000 samples per second, the Pico achieved approximately 83,300.
+
+The attached files show an example waveform captured using PicoScope in August 2026, along with the corresponding voltage measurements exported as a CSV file.

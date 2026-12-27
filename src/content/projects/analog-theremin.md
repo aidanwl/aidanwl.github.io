@@ -7,14 +7,16 @@ tags:
 - Analog Electronics
 - Signal Processing
 summary: An analog theremin built using two 100 kHz oscillators and capacitive sensing.
-intro: We built a theremin that lets you control the pitch of a note by moving your hand near an antenna.
+intro: An analog musical instrument that uses capacitive sensing to control pitch through the proximity of a player’s hand to an antenna.
 files:
-- label: Project report
+- label: Project Report
   href: /reports/Theremin-Report.pdf
 ---
 
-For ECE 291, Lucas Teichmann, Natesh Garg, and I used two oscillators to turn a small change in capacitance into an audible change in pitch. Both oscillators run near 100 kHz. One provides a fixed reference. The antenna forms part of the second oscillator, so bringing a hand closer changes its capacitance and shifts its frequency.
+As part of ECE 291, Sophomore EE Projects, Lucas Teichmann, Natesh Garg, and I built an analog theremin, a musical instrument played without physical contact. The project served as a hands-on introduction to analog circuit design, bringing together concepts such as oscillation, capacitive sensing, signal mixing, filtering, and amplification in a single working system.
 
-The difference between those frequencies falls in the audio range. We mixed the two signals, recovered the difference frequency with an envelope detector, then filtered and amplified the signal to drive a speaker.
+The theremin operates using two oscillators tuned to approximately 100 kHz. One serves as a fixed-frequency reference, while the other varies in frequency with changes in capacitance at the antenna. By combining the two signals and passing the resulting waveform through an envelope detector, we recovered an audio signal at the difference between their frequencies. We then filtered and amplified this signal to drive a speaker.
 
-To see how much control a player had over the pitch, we measured the output at ten hand positions with an oscilloscope. Moving from 16 cm to 0.5 cm raised the pitch from 162 Hz to 1,234 Hz, nearly three octaves. A small movement had the greatest effect close to the antenna.
+To characterize the performance of the instrument, we used an oscilloscope to examine the signals at each stage of the circuit and compared our measurements with theoretical predictions and LTspice simulations. We also investigated the relationship between hand position and pitch. Moving a hand from 16 cm to 0.5 cm away from the antenna increased the output frequency from 162 Hz to 1,234 Hz, spanning nearly three octaves.
+
+The full project report below provides a more detailed analysis of the circuit design, underlying theory, LTspice simulations, and experimental measurements.
