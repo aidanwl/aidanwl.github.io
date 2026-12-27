@@ -1,0 +1,5 @@
+---
+const { status } = Astro.props;
+const styles = { 'Ongoing': 'ongoing', 'On hold': 'paused' };
+---
+{styles[status] && <span class:list={['state', styles[status]]}>{status}</span>}

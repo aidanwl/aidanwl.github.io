@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import {misc} from '../../lib/content.js';
+---
+<Site title="Misc." section="misc">
+  <article id="misc" class="screen">
+    <h1>Misc.</h1>
+    <p class="misc-intro">Little things I felt like trying.</p>
+    <ul class="odds">
+      {misc.map(item => <li><a href={item.href}>
+        <h2>{item.title} <span aria-hidden="true">→</span></h2>
+        <p>{item.summary}</p>
+      </a></li>)}
+    </ul>
+  </article>
+</Site>

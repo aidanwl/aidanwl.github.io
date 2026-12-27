@@ -1,0 +1,24 @@
+---
+import Site from '../../layouts/Site.astro';
+import {writing, displayDate} from '../../lib/content.js';
+import 'katex/dist/katex.min.css';
+export function getStaticPaths() {
+  return writing.map(post => ({params:{slug:post.slug},props:{post}}));
+}
+const {post} = Astro.props;
+const {Content} = post;
+---
+<Site title={post.title} section="blog">
+  <article class="screen reading">
+    <div class="crumb">
+      <a href="/blog/" data-return>← Blog</a>
+      <span>{post.draft ? 'Draft ' + post.kind : post.kind === 'note' ? 'Note' : 'Post'}</span>
+    </div>
+    <h1>{post.title}</h1>
+    <div class="byline">
+      <time datetime={post.date}>{displayDate(post.date,true)}</time>
+      {post.topic && <span>{post.topic}</span>}
+    </div>
+    <div class="copy"><Content/></div>
+  </article>
+</Site>

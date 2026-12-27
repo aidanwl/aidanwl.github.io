@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+public/previews/
+dist-review/
+
+# Per-machine direnv cache
+.direnv/

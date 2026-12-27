@@ -1,0 +1,15 @@
+---
+const {section} = Astro.props;
+---
+<header><nav aria-label="Main">
+<a class="home-link" href="/" aria-current={section === "home" ? "page" : undefined} aria-label="Home" title="Home"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2.7 10.6 12 2.9l9.3 7.7M4.6 9.1v10.6q0 1.1 1.1 1.1h4V14h4.6v6.8h4q1.1 0 1.1-1.1V9.1"/></svg></a>
+
+
+
+
+{['projects','blog','misc','about'].map(item => (
+  <a href={'/' + item + '/'} aria-current={section === item ? (Astro.url.pathname === '/' + item + '/' ? 'page' : 'location') : undefined}>
+    {item === 'misc' ? 'Misc.' : item[0].toUpperCase() + item.slice(1)}
+  </a>
+))}
+</nav><button id="theme" class="enhanced" aria-label="Dark mode" aria-pressed="false" title="Light mode · Switch to dark mode"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path class="moon" d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/><g class="sun"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M20 20l-1.5-1.5M4 20l1.5-1.5M20 4l-1.5 1.5"/></g></svg></button></header>

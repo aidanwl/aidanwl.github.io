@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import PostRow from '../components/PostRow.astro';
+import { Content, frontmatter } from '../content/home.md';
+import { writing } from '../lib/content.js';
+---
+<Site title="Home" section="home">
+  <article class="screen" id="home">
+    <h1>{frontmatter.title}</h1>
+    <Content/>
+    <h2>Recent writing</h2>
+    {writing.length > 0
+      ? writing.slice(0, 3).map(post => <PostRow post={post}/>)
+      : <p>No writing yet.</p>}
+  </article>
+</Site>

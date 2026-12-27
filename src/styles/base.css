@@ -1,0 +1,1771 @@
+/*
+ * Aidan Lam  /  Site styles
+ *
+ * Find a section by its number or name. Small-screen rules sit with each feature.
+ * Edit the light and dark palettes in 01 and the status indicators in 07.
+ *
+ * 01  Fonts and theme colors
+ * 02  Site layout and shared controls
+ * 03  Typography and article content
+ * 04  Navigation and theme switch
+ * 05  Home
+ * 06  Project and blog lists
+ * 07  Project status dots
+ * 08  Project filters
+ * 09  Project detail pages
+ * 10  Galleries, image viewer and attachments
+ * 11  Blog filters and reading layout
+ * 12  Figures and interactive demos
+ * 13  Misc.
+ * 14  About and portrait
+ * 15  Footer and contact links
+ */
+
+/* --------------------------------------------------------------------------
+   01  Fonts and theme colors
+   -------------------------------------------------------------------------- */
+
+/* Self-hosted fonts. Hand contains the digits used for the year labels. */
+@font-face {
+  font-family: Lato;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lato.woff) format("woff");
+}
+
+@font-face {
+  font-family: Lato;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/lato-bold.woff) format("woff");
+}
+
+@font-face {
+  font-family: Source;
+  src: url(/fonts/source-code-pro.woff);
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Hand;
+  src: url(/fonts/aidan-years.woff);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/fonts/dm-sans.woff) format("woff");
+}
+
+/* Light mode. The gutter reserves space for years beside the project and blog lists. */
+:root {
+  --paper: #fdfbf4;
+  --ink: #10100f;
+  --dim: #43423f;
+  --status: #4b4a45;
+  --ongoing-dot: #57966b;
+  --paused-dot: #d4aa36;
+  --line: #dfddd4;
+  --accent: #27664e;
+  --link: var(--ink);
+  --gutter: clamp(4rem, 11vw, 6rem);
+  color-scheme: light;
+  scrollbar-gutter: stable;
+}
+
+/* Dark mode inherits any values that stay the same. */
+:root.dark {
+  --paper: #232321;
+  --ink: #e6e4dc;
+  --dim: #c7c5be;
+  --status: #ceccc4;
+  --ongoing-dot: #82bc91;
+  --paused-dot: #e5c45c;
+  --line: #43433f;
+  --accent: #95cbb0;
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   02  Site layout and shared controls
+   -------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  width: min(45rem, 89%);
+  font: 1.06rem/1.56 Lato, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+button,
+select {
+  font: inherit;
+  border: none;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+a:hover,
+button:hover {
+  color: var(--accent);
+}
+
+::selection {
+  background: #d7e8da;
+  color: #151512;
+}
+
+.dark ::selection {
+  background: #385846;
+  color: #fffefa;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Reveal interactive controls once the site script is ready. */
+.enhanced {
+  display: none;
+}
+
+.ready .enhanced {
+  display: inline-flex;
+}
+
+/* Shared alignment and spacing */
+header,
+nav,
+footer,
+.heading,
+.crumb,
+.lead,
+.readout,
+figure label,
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+main {
+  padding-top: clamp(2rem, 4.5vw, 2.7rem);
+}
+
+.summary,
+.state,
+time,
+.sub,
+.crumb,
+.tools,
+footer,
+.readout,
+output {
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+.readout,
+output,
+.sub,
+.crumb {
+  font: 0.85rem/1.55 Source, monospace;
+}
+
+.copy a,
+.tools a,
+.crumb a,
+footer a {
+  text-decoration-color: var(--accent);
+}
+
+.dark .copy,
+.dark #home p,
+.dark .lead p {
+  color: #d8d6ce;
+}
+
+@media (max-width: 660px) {
+  main {
+    padding-top: 1.8rem;
+  }
+
+  .readout,
+  .crumb,
+  output,
+  .sub {
+    font-size: 0.78rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03  Typography and article content
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.18;
+  font-family: Lato, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font: 400 clamp(1.72rem, 4vw, 1.95rem)/1.24 "DM Sans", sans-serif;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+#pages .screen h1,
+#pages .row h3,
+#pages .postrow h3,
+#pages .copy h2,
+#pages #home h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#pages .summary,
+#pages .copy p,
+#pages .lead p,
+#pages #home p {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+#pages .summary {
+  line-height: 1.53;
+}
+
+.copy p {
+  text-wrap: pretty;
+  margin: 0 0 1em;
+}
+
+sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Back links, introductions and article text */
+.crumb,
+.tools {
+  flex-wrap: wrap;
+}
+
+.crumb {
+  margin-bottom: 2rem;
+  gap: 0.5rem;
+}
+
+.crumb a,
+.tools a {
+  color: var(--ink);
+}
+
+.lead p {
+  font-size: 1.17rem;
+  margin: 0.6rem 0 0;
+  max-width: 48ch;
+}
+
+.drawing {
+  width: 5.2rem;
+  height: auto;
+  flex: none;
+  color: var(--ink);
+}
+
+.tools {
+  justify-content: flex-start;
+  gap: 0.5rem 1rem;
+  margin-top: 1.3rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.2rem;
+}
+
+.source {
+  margin-left: auto;
+}
+
+.copy {
+  max-width: 62ch;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  margin: 1.55rem 0;
+}
+
+.copy h2 {
+  margin: 1.42em 0 0.45em;
+}
+
+.sub {
+  margin-top: 0.65rem;
+}
+
+/* Code, math, tables and media */
+.copy pre,
+.copy .katex-display,
+.copy table {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.copy table {
+  display: block;
+  border-collapse: collapse;
+}
+
+.copy td,
+.copy th {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
+}
+
+.copy pre {
+  padding: 1rem;
+}
+
+.copy img,
+.copy video {
+  max-width: 100%;
+  height: auto;
+}
+
+.copy :where(h2, h3) {
+  scroll-margin-top: 1rem;
+}
+
+@media (max-width: 660px) {
+  .drawing {
+    width: 3.4rem;
+  }
+
+  .lead {
+    align-items: flex-start;
+  }
+
+  .lead h1 {
+    font-size: 1.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .source {
+    width: 100%;
+  }
+
+  .copy,
+  .lead p {
+    font-size: 1.055rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .drawing {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   04  Navigation and theme switch
+   -------------------------------------------------------------------------- */
+
+header {
+  padding: 1.8rem 0 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header svg {
+  display: block;
+}
+
+nav {
+  flex: 1;
+  gap: clamp(1.25rem, 3.4vw, 2rem);
+  font-size: 1rem;
+}
+
+nav .home-link {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -0.56rem;
+  margin-right: auto;
+  padding: 0;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+nav .home-link[aria-current]:after {
+  left: 22%;
+  right: 22%;
+}
+
+nav a {
+  position: relative;
+  padding: 5px 0;
+  color: var(--dim);
+}
+
+nav a[aria-current] {
+  color: var(--accent);
+}
+
+/* The curved underline marks the current section. */
+nav a[aria-current]:after {
+  content: "";
+  position: absolute;
+  inset: auto -3% 0;
+  height: 4px;
+  border-top: 2.5px solid var(--accent);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+
+/* The icon shows the active theme. */
+#theme .moon,
+:root.dark #theme .sun {
+  display: none;
+}
+
+#theme .sun,
+:root.dark #theme .moon {
+  display: block;
+}
+
+#theme svg {
+  width: 21px;
+  height: 21px;
+}
+
+#theme {
+  margin-left: 0.45rem;
+  padding: 5px;
+}
+
+@media (max-width: 660px) {
+  header {
+    padding: 0.85rem 0 0.75rem;
+    gap: clamp(0.4rem, 2.75vw, 1rem);
+  }
+
+  nav {
+    min-width: 0;
+    font-size: clamp(0.82rem, 3.8vw, 1rem);
+    gap: clamp(0.45rem, 3.1vw, 1.25rem);
+  }
+
+  nav .home-link {
+    width: 1.9rem;
+    margin-left: -0.3rem;
+  }
+
+  nav .home-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #theme {
+    margin: 0;
+    flex: none;
+    padding: 6px 0 6px 4px;
+  }
+
+  #theme svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (max-width: 370px) {
+  nav {
+    gap: 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  header {
+    gap: 0.38rem;
+  }
+
+  nav .home-link {
+    width: 1.6rem;
+    margin-left: -0.2rem;
+  }
+
+  #theme {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 315px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+
+  #theme {
+    margin-left: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   05  Home
+   -------------------------------------------------------------------------- */
+
+#home {
+  max-width: 39.5rem;
+  margin-inline: auto;
+}
+
+#home p {
+  line-height: 1.65;
+  margin: 0.6rem 0 0;
+}
+
+#home h2 {
+  margin: 2.25rem 0 0.6rem;
+  font: 400 1.3rem/1.32 "DM Sans", sans-serif;
+}
+
+#home p a,
+#home .postrow h3 {
+  text-decoration-color: var(--accent);
+}
+
+#home .postrow {
+  padding: 0.4rem 0;
+}
+
+#home .postrow h3 {
+  font: 400 1.04rem/1.5 Lato, sans-serif;
+  letter-spacing: 0;
+}
+
+#home .postrow time {
+  font-size: 0.85rem;
+}
+
+#home .more {
+  margin-top: 1.6rem;
+  font-size: 0.97rem;
+}
+
+/* --------------------------------------------------------------------------
+   06  Project and blog lists
+   -------------------------------------------------------------------------- */
+
+/* Archive headings and handwritten year labels */
+.heading {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 2.4rem;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.heading h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.heading .sub {
+  margin: 0;
+  font: 0.92rem Lato, sans-serif;
+}
+
+main:has(#projects, #blog) {
+  padding-top: 1rem;
+}
+
+.year {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.year + .year {
+  margin-top: 1.75rem;
+  padding-top: 1.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.year h2 {
+  color: var(--accent);
+  width: fit-content;
+  font: 400 1.39rem/1.3 Hand, Source, monospace;
+  letter-spacing: 0.025em;
+  transform: rotate(-4deg);
+  transform-origin: left;
+}
+
+.entries {
+  min-width: 0;
+}
+
+.year[hidden] + .year {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Titles, summaries and dates */
+.row,
+.postrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-decoration: none;
+  gap: 1rem;
+  color: var(--ink);
+  padding: 0.715rem 0;
+}
+
+.row h3,
+.postrow h3 {
+  font: 400 1.2rem/1.38 "DM Sans", sans-serif;
+  letter-spacing: -0.006em;
+}
+
+.row:hover h3,
+.postrow:hover h3,
+.row:focus-visible h3,
+.postrow:focus-visible h3 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.summary {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 0.34rem;
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  padding: 0.8rem 0;
+}
+
+.row h3 {
+  grid-area: 1 / 1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Project type stays with the title. Area tags appear in the filter panel. */
+.project-type {
+  font: 400 0.88rem/1.4 "DM Sans", sans-serif;
+  letter-spacing: 0;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.project-type span {
+  margin-inline: 0.30rem 0.12rem;
+}
+@media (max-width: 520px) {
+  .project-type { font-size: 0.78rem; }
+}
+
+/* A title gets the full row when there is no visible status. */
+.row:not(:has(.state.ongoing, .state.paused)) h3 {
+  grid-column: 1 / -1;
+}
+
+time {
+  white-space: nowrap;
+  font: 0.9rem/1.5 Lato, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.postrow {
+  padding: 1rem 0;
+}
+
+.draft {
+  margin-left: 0.65em;
+  color: var(--dim);
+  font: 400 0.8rem Source, monospace;
+}
+
+@media (max-width: 660px) {
+  main:has(#projects, #blog) {
+    padding-top: 0.65rem;
+  }
+
+  .year {
+    --gutter: clamp(3.2rem, 13vw, 4.4rem);
+  }
+
+  .year h2 {
+    font-size: clamp(1.05rem, 4vw, 1.28rem);
+  }
+
+  .row,
+  .postrow {
+    gap: 0 0.65rem;
+    padding: 0.8rem 0;
+  }
+
+  .row h3,
+  .postrow h3 {
+    font-size: 1.12rem;
+  }
+
+  .state,
+  time {
+    font-size: 0.88rem;
+  }
+
+  .summary {
+    font-size: 0.975rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .year {
+    --gutter: 2.93rem;
+  }
+
+  .year h2 {
+    font-size: 1.02rem;
+  }
+
+  .row h3 {
+    font-size: 1.085rem;
+    overflow-wrap: anywhere;
+  }
+
+  .row {
+    column-gap: 0.4rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .row h3 {
+    grid-column: 1 / -1;
+  }
+
+  .postrow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 370px) {
+  .row {
+    gap: 0 0.4rem;
+  }
+
+  .row h3 {
+    font-size: 1.035rem;
+  }
+
+  .postrow {
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   07  Project status dots
+   -------------------------------------------------------------------------- */
+
+/* Only Ongoing and On hold display a label and dot. */
+.state {
+  display: none;
+  align-items: center;
+  min-width: 6.2rem;
+  gap: 0.48rem;
+  white-space: nowrap;
+  font: 400 0.925rem/1.45 Lato, sans-serif;
+  color: var(--status);
+}
+
+.state.ongoing,
+.state.paused {
+  display: inline-flex;
+}
+
+.row .state {
+  grid-area: 1 / 2;
+  align-self: baseline;
+}
+
+.state::before {
+  content: "";
+  box-sizing: border-box;
+  width: 0.46rem;
+  height: 0.46rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* Only the dots take these colors. The labels keep the neutral --status color. */
+.state.ongoing::before {
+  background-color: var(--ongoing-dot);
+  border-color: var(--ongoing-dot);
+}
+
+.state.paused::before {
+  background-color: var(--paused-dot);
+  border-color: var(--paused-dot);
+}
+
+/* Status beside the back link on a project page */
+article[id^="project-"] .crumb .state {
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 660px) {
+  .state {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .row .state {
+    font-size: 0.85rem;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .row .state {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: start;
+    margin-top: 0.3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   08  Project filters
+   -------------------------------------------------------------------------- */
+
+/* Toolbar stays in place when the choices are folded away. */
+.filter-toolbar {
+  width: 100%;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--dim);
+  font-size: .92rem;
+}
+
+.filter-results {
+  margin-right: auto;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-toggle,
+.filter-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  gap: .4rem;
+  white-space: nowrap;
+}
+
+.filter-reset {
+  font-size: .86rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-color: var(--line);
+}
+
+.filter-toggle[aria-expanded="true"],
+.filter-toggle:has(.filter-total:not([hidden])) {
+  color: var(--accent);
+}
+
+.filter-toggle[aria-expanded="true"] .filter-angle {
+  transform: rotate(180deg);
+}
+
+/* The labels share the column used by the handwritten years. */
+#filter-panel {
+  padding: .7rem 0 1.25rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-group {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.filter-group + .filter-group {
+  margin-top: .9rem;
+}
+
+.filter-label {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .44rem .5rem;
+}
+
+.filter-option {
+  min-height: 2rem;
+  padding: .26rem .76rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--dim);
+  line-height: 1.35;
+  font-size: .87rem;
+}
+
+.filter-option:hover {
+  border-color: var(--accent);
+}
+
+.filter-option[aria-pressed="true"] {
+  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.11);
+}
+
+.filter-empty {
+  margin: 1.5rem 0;
+  color: var(--dim);
+}
+
+@media (max-width: 560px) {
+  .filter-group {
+    grid-template-columns: 1fr;
+    gap: .42rem;
+  }
+
+  .filter-toolbar {
+    gap: .7rem;
+  }
+
+  .filter-option {
+    min-height: 2.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .filter-angle {
+    transition: transform .16s ease;
+  }
+
+  .filter-option {
+    transition: background-color .12s, border-color .12s, color .12s;
+  }
+}
+
+@media (forced-colors: active) {
+  .filter-option[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    text-decoration: underline;
+  }
+}
+
+/* Shared hover and keyboard feedback for navigation, links and filters */
+nav a:hover,
+nav a:focus-visible,
+nav .home-link[aria-current],
+.crumb a:hover,
+.tools a:hover,
+footer a:hover {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   09  Project detail pages
+   -------------------------------------------------------------------------- */
+
+body:has(article[id^="project-"]) main {
+  padding-top: 1.7rem;
+}
+
+article[id^="project-"] .crumb {
+  margin: 0 0 1.35rem;
+}
+
+article[id^="project-"] .crumb a {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+article[id^="project-"] .top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+
+article[id^="project-"] h1 {
+  font-size: clamp(2.05rem, 5vw, 2.65rem);
+  letter-spacing: -0.042em;
+  line-height: 1.18;
+}
+
+article[id^="project-"] .top a {
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+article[id^="project-"] .top a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+article[id^="project-"] .intro {
+  margin: 0.55rem 0 0;
+  font: 400 1.12rem/1.52 "DM Sans", sans-serif;
+}
+
+/* Project type, year and tag links */
+article[id^="project-"] .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--dim);
+  align-items: center;
+}
+
+article[id^="project-"] .meta a {
+  color: inherit;
+  text-decoration-color: var(--line);
+}
+
+article[id^="project-"] .meta a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+article[id^="project-"] .meta .pair {
+  display: inline-flex;
+  border-left: 1px solid var(--line);
+  padding-left: 1.15rem;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+}
+
+article[id^="project-"] .copy {
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  body:has(article[id^="project-"]) main {
+    padding-top: 1.1rem;
+  }
+
+  article[id^="project-"] .crumb {
+    margin-bottom: 1.15rem;
+  }
+
+  article[id^="project-"] .intro {
+    font-size: 1.025rem;
+  }
+
+  article[id^="project-"] .meta {
+    gap: 0.5rem 0.8rem;
+    font-size: 0.86rem;
+  }
+
+  article[id^="project-"] .meta .pair {
+    gap: 0.5rem;
+    padding-left: 0.7rem;
+  }
+}
+
+@media (max-width: 370px) {
+  article[id^="project-"] .meta .pair {
+    border: none;
+    padding-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10  Galleries, image viewer and attachments
+   -------------------------------------------------------------------------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+  align-items: start;
+}
+
+.gallery a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.gallery a:hover img {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery a:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.gallery a:first-child:nth-last-child(odd) img {
+  max-height: 28rem;
+  object-fit: contain;
+}
+
+/* Full-size image dialog */
+#viewer {
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 1rem;
+}
+
+#viewer::backdrop {
+  background: #000b;
+}
+
+#viewer img {
+  display: block;
+  max-width: 88vw;
+  max-height: 74dvh;
+  margin: 0.5rem auto;
+  cursor: zoom-out;
+}
+
+#viewer button {
+  display: block;
+  margin-left: auto;
+  width: 2rem;
+  font-size: 1.4rem;
+}
+
+#viewer a {
+  font-size: 0.95rem;
+}
+
+/* Reports and posters at the end of a project */
+.files {
+  border-top: 1px solid var(--line);
+  padding-top: 1.3rem;
+  margin-top: 2.15rem;
+}
+
+.files h2 {
+  font: 600 1.16rem "DM Sans", sans-serif;
+}
+
+.files ul {
+  display: flex;
+  gap: 0.7rem 1.7rem;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+  margin: 0.6rem 0;
+}
+
+.files a {
+  font: 400 1rem/1.6 "DM Sans", sans-serif;
+  text-decoration-color: var(--accent);
+}
+
+.files span {
+  font: 400 0.79rem Source, monospace;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .files ul {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11  Blog filters and reading layout
+   -------------------------------------------------------------------------- */
+
+/* All, Posts and Notes */
+#blog .heading {
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.archive-picker {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.archive-picker label {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 2.65rem;
+  color: var(--dim);
+  font-size: 1rem;
+}
+
+.archive-picker input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.archive-picker label:hover,
+.archive-picker input:checked + span {
+  color: var(--accent);
+}
+
+.archive-picker input:checked + span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.38rem;
+}
+
+.archive-picker input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.36rem;
+}
+
+@media (max-width: 480px) {
+  .archive-picker {
+    gap: 1.1rem;
+  }
+
+  #blog .heading .sub {
+    font-size: 0.85rem;
+  }
+}
+
+/* Reading column shared by blog entries and About */
+body:has(.reading) main {
+  padding-top: 1.65rem;
+}
+
+.reading {
+  width: min(100%, 39.5rem);
+  margin: auto;
+}
+
+.reading .crumb {
+  margin: 0 0 1.55rem;
+  font: 400 0.94rem/1.5 Lato, sans-serif;
+}
+
+.reading .crumb a {
+  text-decoration: none;
+}
+
+.reading .crumb a:hover {
+  text-decoration: underline;
+}
+
+.reading h1 {
+  font-size: clamp(1.93rem, 4.6vw, 2.45rem);
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.byline {
+  display: flex;
+  gap: 0.63em;
+  align-items: baseline;
+  color: var(--dim);
+  font-size: 0.96rem;
+  margin: 0.77rem 0 0;
+}
+
+.byline time {
+  font: inherit;
+}
+
+.byline span:before {
+  content: "·";
+  margin-right: 0.63em;
+  color: var(--accent);
+}
+
+.reading .copy {
+  max-width: none;
+  margin: 1.9rem 0 0;
+  font: 400 1.105rem/1.72 "DM Sans", sans-serif;
+}
+
+.reading .copy h2 {
+  font-size: 1.39rem;
+  margin: 1.65em 0 0.55em;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.reading figure {
+  margin: 1.8rem 0;
+}
+
+.reading figcaption {
+  font: 400 0.92rem/1.5 Lato, sans-serif;
+  text-align: center;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+.reading code {
+  font: 400 0.91em Source, monospace;
+}
+
+.reading .equation {
+  text-align: center;
+  margin: 1.15em 0;
+  line-height: 1.4;
+  font: 1.4rem Georgia, serif;
+}
+
+.equation sub {
+  font: 400 0.58em "DM Sans", sans-serif;
+  vertical-align: -0.29em;
+}
+
+@media (max-width: 600px) {
+  body:has(.reading) main {
+    padding-top: 1.15rem;
+  }
+
+  .reading .copy {
+    font-size: 1.04rem;
+    line-height: 1.68;
+    margin-top: 1.5rem;
+  }
+
+  .reading .crumb {
+    margin-bottom: 1.1rem;
+  }
+
+  .reading .copy h2 {
+    font-size: 1.28rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12  Figures and interactive demos
+   -------------------------------------------------------------------------- */
+
+/* Scope traces and slider controls */
+figure {
+  margin: 1.5rem 0;
+}
+
+.readout {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#wave,
+.playwave {
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+}
+
+figure label {
+  width: 100%;
+  font-size: 1rem;
+}
+
+input {
+  accent-color: var(--accent);
+  flex: 1;
+  min-width: 45px;
+}
+
+/* Handwriting samples */
+.sample {
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.sample svg {
+  width: 12rem;
+  height: auto;
+}
+
+.specimens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1rem;
+  margin: 2.25rem 0;
+  align-items: end;
+}
+
+.specimens figure {
+  margin: 0;
+  text-align: center;
+}
+
+.specimens svg {
+  height: 3.2rem;
+  width: 78%;
+  max-width: 14rem;
+  display: block;
+  margin: 0 auto 0.9rem;
+  color: var(--ink);
+}
+
+.specimens figure + figure {
+  border-left: 1px solid var(--line);
+}
+
+.specimens figure + figure svg {
+  height: 3.2rem;
+}
+
+@media (max-width: 600px) {
+  .specimens {
+    margin: 1.9rem 0;
+  }
+
+  .specimens svg,
+  .specimens figure + figure svg {
+    width: 85%;
+    height: 9vw;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Theremin circuit and beat frequency plot */
+.detector svg {
+  display: block;
+  max-width: 100%;
+  width: 24rem;
+  height: auto;
+  margin: 0 auto 0.65rem;
+}
+
+.beats svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.beats .scale {
+  display: flex;
+  justify-content: space-between;
+  font: 0.79rem Source, monospace;
+  color: var(--dim);
+  margin: 0.35rem 0 1rem;
+}
+
+.beats label {
+  font: 0.95rem/1.5 Lato, sans-serif;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.beats input {
+  width: 100%;
+  flex: 1 0 100%;
+  margin: 0;
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+.beats output {
+  font-size: 0.93rem;
+  color: var(--accent);
+}
+
+.beats figcaption {
+  margin-top: 0.6rem;
+}
+
+.beats .enhanced {
+  width: 100%;
+}
+
+.beats .enhanced label {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .beats .scale,
+  .beats output {
+    font-size: 0.78rem;
+  }
+
+  .beats label {
+    font-size: 0.88rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13  Misc.
+   -------------------------------------------------------------------------- */
+
+.misc-intro {
+  margin: 0.55rem 0 1.75rem;
+  font: 400 1.08rem/1.55 "DM Sans", sans-serif;
+  color: var(--dim);
+}
+
+.odds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 39rem;
+}
+
+.odds a {
+  display: block;
+  padding: 0.85rem 0;
+  text-decoration: none;
+}
+
+.odds h2 {
+  font: 600 1.2rem/1.38 "DM Sans", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.odds h2 span {
+  margin-left: 0.2em;
+  color: var(--accent);
+}
+
+.odds p {
+  font: 400 1rem/1.53 "DM Sans", sans-serif;
+  margin: 0.34rem 0 0;
+  color: var(--dim);
+}
+
+.odds a:is(:hover, :focus-visible) h2 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+article[id^="misc-"] .crumb {
+  margin-bottom: 1.4rem;
+  font: 400 0.94rem/1.5 Lato, sans-serif;
+}
+
+article[id^="misc-"] .crumb a {
+  text-decoration: none;
+}
+
+article[id^="misc-"] .crumb a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .odds h2 {
+    font-size: 1.12rem;
+  }
+
+  .misc-intro {
+    margin-bottom: 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14  About and portrait
+   -------------------------------------------------------------------------- */
+
+#about .copy {
+  margin-top: 1.35rem;
+}
+
+.portrait {
+  float: right;
+  margin: 0.35rem 0 1rem 1.6rem;
+}
+
+.portrait img {
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 540px) {
+  .portrait {
+    margin: 0.25rem 0 0.65rem 0.9rem;
+  }
+
+  .portrait img {
+    width: 78px;
+    height: 104px;
+  }
+}
+
+/* Optional note about the handwritten years */
+#about .site-note {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 2.35rem;
+  color: var(--dim);
+}
+
+#about .site-note span {
+  font: 400 1.4rem/1.35 Hand, Source, monospace;
+  letter-spacing: 0.025em;
+  transform: rotate(-4deg);
+  color: var(--accent);
+}
+
+#about .site-note p {
+  margin: 0;
+  font: 400 0.97rem/1.55 "DM Sans", sans-serif;
+  text-wrap: pretty;
+}
+
+#about .site-note a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+}
+
+#about .site-note a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 500px) {
+  #about .site-note {
+    gap: 0.88rem;
+    margin-top: 1.9rem;
+    align-items: baseline;
+  }
+
+  #about .site-note span {
+    font-size: 1.16rem;
+  }
+
+  #about .site-note p {
+    font-size: 0.91rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15  Footer and contact links
+   -------------------------------------------------------------------------- */
+
+footer {
+  padding: 1.4rem 0 2.4rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+
+footer a {
+  margin-left: 1rem;
+  color: inherit;
+}
+
+@media (max-width: 660px) {
+  footer {
+    font-size: 0.85rem;
+    gap: 0.3rem;
+  }
+
+  footer a {
+    margin-left: 0.6rem;
+  }
+}
+
+footer {
+  flex-wrap: wrap;
+  row-gap: 0.8rem;
+}
+
+footer div {
+  display: flex;
+  gap: 0.5rem 1.1rem;
+  flex-wrap: wrap;
+}
+
+footer div a {
+  margin: 0;
+}
+
+@media (max-width: 540px) {
+  footer div {
+    gap: 0.5rem 0.95rem;
+  }
+}

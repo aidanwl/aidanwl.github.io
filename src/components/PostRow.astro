@@ -1,0 +1,8 @@
+---
+import {displayDate} from '../lib/content.js';
+const {post} = Astro.props;
+---
+<a class="postrow" href={post.href} data-kind={post.kind} data-url={post.href}>
+  <h3>{post.title}{post.draft && <small class="draft">Draft</small>}</h3>
+  <time datetime={post.date}>{displayDate(post.date)}</time>
+</a>

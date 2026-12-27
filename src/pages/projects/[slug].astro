@@ -1,0 +1,53 @@
+---
+import Arrow from '../../components/Arrow.astro';
+import Site from '../../layouts/Site.astro';
+import Status from '../../components/Status.astro';
+import {projects} from '../../lib/content.js';
+export function getStaticPaths() {
+  return projects.map(item => ({params:{slug:item.slug}, props:{item}}));
+}
+const {item} = Astro.props;
+const { Content } = item;
+---
+<Site title={item.title} section="projects" description={item.summary}>
+  <article class="screen" id={'project-' + item.slug}>
+    <div class="crumb">
+      <a href="/projects/" data-return>← Projects</a>
+      {item.status && <Status status={item.status}/>}
+    </div>
+    <div class="top">
+      <h1>{item.title}</h1>
+      {item.source && <a href={item.source}>{item.source.includes('/pull/') ? 'GitHub PR' : 'GitHub'} <Arrow/></a>}
+    </div>
+    <p class="intro">{item.intro ?? item.summary}</p>
+    <div class="meta">
+      <span>{item.type === 'Personal' ? 'Personal project' : item.type} · {item.year}</span>
+      {item.tags?.length > 0 && <span class="pair">
+        {item.tags.map(tag => <a href={'/projects/?filter=' + encodeURIComponent(tag)}>{tag}</a>)}
+      </span>}
+    </div>
+    <div class="copy"><Content/></div>
+    {item.gallery?.length > 0 && <>
+      <div class="gallery">
+        {item.gallery.map(({src,alt}) => (
+          <a href={src} aria-label={'Enlarge ' + alt}>
+            <img loading="lazy" src={src.replace('/assets/', '/previews/').replace(/\.[^.]+$/, '.webp')} alt={alt}/>
+          </a>
+        ))}
+      </div>
+      <dialog id="viewer" aria-label="Project image">
+        <button type="button" aria-label="Close image">×</button>
+        <img alt=""/>
+        <a href="/">Open original <Arrow/></a>
+      </dialog>
+    </>}
+    {item.files?.length > 0 && (
+      <section class="files">
+        <h2>Files</h2>
+        <ul>{item.files.map(({label,href}) => (
+          <li><a href={href}>{label} <span>{href.split('.').pop().toUpperCase()} <Arrow/></span></a></li>
+        ))}</ul>
+      </section>
+    )}
+  </article>
+</Site>

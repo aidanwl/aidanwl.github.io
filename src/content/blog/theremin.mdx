@@ -1,0 +1,36 @@
+---
+title: How a theremin works
+date: '2026-12-15'
+kind: note
+topic: Circuits
+draft: true
+---
+
+import Beats from '../../components/Beats.astro';
+import Detector from '../../components/Detector.astro';
+
+Both oscillators in our [theremin](/projects/analog-theremin/) run at about 100 kHz. I can’t hear either one. So where does the sound come from?
+
+Imagine holding one oscillator at 100,000 Hz and setting the other to 100,440 Hz. The faster one gets a full cycle ahead of the slower one 440 times a second.
+
+## Looking at the peaks
+
+Add two sine waves of equal amplitude together and watch their peaks. When they line up, the voltage swings twice as far. Half a cycle apart, the signals cancel. The curve tracing those peaks is called the *envelope*.
+
+<Beats />
+
+With the two frequencies matched, the curve goes flat. Move them farther apart and the peaks get closer together. The rate at which they repeat gives us the pitch.
+
+$$
+f_{\mathrm{audio}} = |f_{\mathrm{variable}} - f_{\mathrm{fixed}}|
+$$
+
+## Getting the sound out
+
+Adding the two signals still leaves us with only the two high frequencies. To get a 440 Hz electrical signal out of that example, we need a nonlinear component. We used a diode.
+
+<Detector />
+
+When the input rises high enough, current flows through D1 and charges C7. As the input falls, the diode turns off and the capacitor discharges through R7. That lets the output follow the peaks while smoothing over the fast oscillations.
+
+Our low-pass filter takes out more of the high-frequency ripple before the signal goes to the amplifier. Moving a hand near the antenna changes its capacitance, which shifts the variable oscillator frequency. That’s how you play a different note.

@@ -1,0 +1,26 @@
+---
+import Site from '../../layouts/Site.astro';
+import PostRow from '../../components/PostRow.astro';
+import {writing,years} from '../../lib/content.js';
+---
+<Site title="Blog" section="blog">
+  <article class="screen" id="blog">
+    <div class="heading">
+      <h1>Blog</h1>
+      {writing.length > 0 && <div class="archive-picker enhanced" role="radiogroup" aria-label="Show entries">
+        {['All','Posts','Notes'].map(label => (
+          <label><input type="radio" name="writing" value={label.toLowerCase()} checked={label === 'All'}/><span>{label}</span></label>
+        ))}
+      </div>}
+    </div>
+    {years(writing).map(year => (
+      <section class="year">
+        <h2>{year}</h2>
+        <div class="entries">
+          {writing.filter(post => post.year === year).map(post => <PostRow post={post}/>)}
+        </div>
+      </section>
+    ))}
+    <p id="empty" hidden={writing.length > 0}>No entries here yet. <a href="/projects/">See my projects</a>.</p>
+  </article>
+</Site>

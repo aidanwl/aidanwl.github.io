@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import { Content, frontmatter } from '../content/about.md';
+---
+<Site title="About" section="about">
+  <article class="screen reading" id="about">
+    <a class="portrait" href="/assets/aidan.webp" aria-label="Open full portrait of Aidan Lam">
+      <img src="/previews/aidan.webp" width="150" height="200" alt="Aidan Lam in a computer lab"/>
+    </a>
+    <h1>{frontmatter.title}</h1>
+    <div class="copy"><Content/></div>
+  </article>
+</Site>

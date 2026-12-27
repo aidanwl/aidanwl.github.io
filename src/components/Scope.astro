@@ -1,0 +1,8 @@
+---
+const initial = Array.from({length:601}, (_,x) =>
+  (x ? 'L' : 'M') + x + ' ' + (95-75*Math.sin((x-120)*Math.PI/60)).toFixed(2)
+).join(' ');
+---
+<figure><div class="readout"><span>Simulated signal</span><span>1 kHz · 0.5 ms/div</span></div>
+<svg id="wave" viewBox="0 0 600 190" role="img" aria-label="Simulated sine wave aligned to a rising-edge trigger crossing"><defs><pattern id="grid" patternUnits="userSpaceOnUse" width="60" height="38"><path d="M0 38V0H60" stroke="var(--line)" stroke-width="1.7" fill="none"/></pattern></defs><rect width="600" height="190" fill="url(#grid)"/><path id="trace" d={initial} stroke="var(--link)" stroke-width="2.6" fill="none"/><path id="cross" d="M0 95h600 M120 0v190" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/><circle id="pin" cy="95" cx="120" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/></svg>
+<label class="enhanced" for="level">Trigger level <input id="level" type="range" min="0.5" max="2.5" step=".05" value="1.5"><output for="level">1.50 V</output></label></figure>

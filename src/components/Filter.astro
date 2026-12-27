@@ -1,0 +1,41 @@
+---
+const { options } = Astro.props;
+const groups = [
+  { key: 'type', label: 'Type', choices: options.Type },
+  { key: 'tag', label: 'Area', choices: options.Tags },
+];
+---
+<div class="project-filters" data-project-filters>
+  <div class="heading">
+    <h1>Projects</h1>
+    <div class="enhanced filter-toolbar">
+      <span class="filter-results" role="status" aria-atomic="true"></span>
+      <button class="filter-reset" type="button" hidden>Clear all</button>
+      <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+          <path d="M2 6h3m5 0h8M2 14h8m5 0h3"/>
+          <circle cx="7.5" cy="6" r="2.4"/><circle cx="12.5" cy="14" r="2.4"/>
+        </svg>
+        Filter<span class="filter-total" hidden></span>
+        <svg class="filter-angle" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 4 4 4 4-4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="filter-panel" hidden>
+    {groups.map(({ key, label, choices }) => (
+      <div class="filter-group" role="group" aria-label={label}>
+        <span class="filter-label" aria-hidden="true">{label}</span>
+        <div class="filter-options">
+          {choices.map(choice => (
+            <button type="button" class="filter-option" data-group={key} value={choice} aria-pressed="false">
+              {choice}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="filter-empty" hidden>No projects match this combination. Try removing a filter.</p>
+</div>

@@ -1,0 +1,29 @@
+{
+  "name": "aidanwl-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs",
+    "predev": "node scripts/images.mjs",
+    "prebuild": "node scripts/images.mjs",
+    "review": "node scripts/images.mjs && astro build --mode review --outDir dist-review && node scripts/check.mjs dist-review"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.1",
+    "astro": "7.5.3",
+    "katex": "0.19.1",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1"
+  }
+}

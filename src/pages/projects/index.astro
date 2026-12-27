@@ -1,0 +1,29 @@
+---
+import Site from '../../layouts/Site.astro';
+import Status from '../../components/Status.astro';
+import Filter from '../../components/Filter.astro';
+import {projects,years} from '../../lib/content.js';
+const options = {
+  Tags: [...new Set(projects.flatMap(item => item.tags ?? []))].sort(),
+  Type: [...new Set(projects.map(item => item.type))].sort(),
+};
+---
+<Site title="Projects" section="projects">
+  <article id="projects" class="screen">
+    <Filter options={options}/>
+    {years(projects).map(year => (
+      <section class="year">
+        <h2>{year}</h2>
+        <div class="entries">
+          {projects.filter(item => item.year === year).map(item => (
+            <a class="row" href={item.href} data-url={item.href} data-kind={item.type} data-tags={item.tags?.join('|')}>
+              <h3>{item.title}<span class="project-type"><span aria-hidden="true"> · </span>{item.type}</span></h3>
+              <span class="summary">{item.summary}</span>
+              {item.status && <Status status={item.status}/>}
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </article>
+</Site>

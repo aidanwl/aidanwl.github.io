@@ -1,0 +1,24 @@
+---
+title: PicoScope
+year: 2026
+order: 10
+type: Personal
+tags:
+- Embedded Systems
+- Signal Processing
+status: Ongoing
+summary: A digital oscilloscope I built with a Raspberry Pi Pico 2.
+intro: PicoScope is a single-channel oscilloscope I built with a Raspberry Pi Pico 2 and a Python desktop application.
+source: https://github.com/aidanwl/PicoScope
+files:
+- label: Original plot · Aug 24, 2026
+  href: /assets/picoscope/waveform_2026-08-24_21-04-07.png
+- label: Recorded samples · Aug 24, 2026
+  href: /assets/picoscope/waveform_2026-08-24_21-04-07.csv
+---
+
+I wanted to understand how an oscilloscope keeps a repeating signal steady on screen. If each capture starts at a different point in the cycle, the trace appears to slide across the display. I wrote a rising-edge trigger in C++ that aligns captures at the point where the voltage rises through 1.65 V. A circular buffer retains earlier readings from the Pico’s 12-bit ADC so the display can show what led up to the crossing.
+
+The Pico sends each 1,000-sample capture over USB to the Python application. There I can adjust the sampling rate, measure frequency and RMS voltage, and save a trace with its raw samples. The application also uses NumPy’s FFT to display the frequency spectrum.
+
+Both the frequency reading and the spectrum depend on the time between samples, so I timed 10,000 ADC readings with USB transfer and plotting disabled. At a requested 100,000 samples per second, I measured about 83,300. Reading the ADC and running the loop added roughly 2 µs to each programmed 10 µs delay.

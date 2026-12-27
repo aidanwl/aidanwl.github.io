@@ -1,0 +1,33 @@
+---
+import Arrow from '../components/Arrow.astro';
+import Nav from '../components/Nav.astro';
+import '../styles/base.css';
+const { title, section, description = 'Electrical engineering projects and notes by Aidan Lam at The Cooper Union.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title} · Aidan Lam</title>
+    <meta name="description" content={description}/>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+    <script is:inline>
+      try { document.documentElement.classList.toggle('dark', localStorage.getItem('aidan-theme') === 'dark'); } catch {}
+    </script>
+  </head>
+  <body>
+    <Nav section={section}/>
+    <main id="pages"><slot/></main>
+    <footer>
+      <span>© {new Date().getFullYear()} Aidan Lam</span>
+      <div>
+        <a href="mailto:aidan.wong@cooper.edu">Email <Arrow/></a>
+        <a href="/assets/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <Arrow/></a>
+        <a href="https://github.com/aidanwl" target="_blank" rel="noopener noreferrer">GitHub <Arrow/></a>
+        <a href="https://www.linkedin.com/in/aidan-lam-5293392b6/" target="_blank" rel="noopener noreferrer">LinkedIn <Arrow/></a>
+      </div>
+    </footer>
+    <script>import '../lib/site.js';</script>
+  </body>
+</html>
