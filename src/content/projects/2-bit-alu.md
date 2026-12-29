@@ -7,17 +7,21 @@ tags:
 - Digital Logic
 - Computer Architecture
 summary: Eight arithmetic and logic operations implemented with gates and multiplexers.
-intro: I built a two-bit arithmetic logic unit on a breadboard to see how a processor selects between arithmetic and logic operations.
+intro: A two-bit arithmetic logic unit (ALU) designed and implemented using discrete combinational logic.
 gallery:
 - src: /assets/ALU-breadboard.png
-  alt: The breadboard with the input and output wiring labeled
+  alt: Breadboard implementation with labeled logic gates and signal paths.
 - src: /assets/ALU-operation-table.png
-  alt: Table of the eight operations supported by the ALU
+  alt: Operation codes and corresponding ALU functions.
 files:
-- label: Report
+- label: Project report
   href: /reports/ALU-Report.pdf
 ---
 
-For [ECE 150, Digital Logic Design](https://cooper.edu/engineering/courses/electrical-and-computer-engineering-undergraduate/ece-150), I designed the circuit to perform eight operations on two-bit inputs. Switches set the inputs and a four-bit operation code. The logic gates compute several results in parallel, and multiplexers use the code to select which result appears on the LEDs.
+For my first project in ECE 150 (Digital Logic Design), I designed and implemented an arithmetic logic unit capable of performing eight operations, including binary addition, two’s complement subtraction, logical shifting, and bitwise operations. The circuit accepts two 2-bit operands and a 4-bit operation code, with multiplexers selecting the appropriate result for display on the output LEDs.
 
-The adder illustrates how the circuit can scale. I connected two one-bit adders so the first passes its carry to the second. I also left the carry input and output accessible on the breadboard, allowing two copies of the circuit to be linked the same way for four-bit addition.
+I began by constructing truth tables for each operation and simplifying the resulting Boolean expressions using Karnaugh maps. To reduce the number of logic gates required, I identified common expressions across operations and reused intermediate signals throughout the circuit. For example, I used XOR gates controlled by the operation code to selectively invert one operand, allowing addition and subtraction to share the same adder circuitry.
+
+I also designed the ALU to support larger operand widths by exposing its carry-in and carry-out signals. This allows multiple two-bit units to be cascaded for operations requiring carry propagation.
+
+The accompanying report documents the Boolean derivations, circuit schematics, hardware optimizations, and physical implementation.

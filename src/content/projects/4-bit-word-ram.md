@@ -7,17 +7,21 @@ tags:
 - Digital Logic
 - Computer Architecture
 summary: A Moore state machine controls read and write operations on a 2114 SRAM chip.
-intro: I built a memory circuit that saves the positions of eight switches and recalls the pattern on a row of LEDs.
+intro: A sequential logic circuit designed to store and retrieve 8-bit data using a single 4-bit-wide static RAM (SRAM) chip.
 gallery:
 - src: /assets/RAM-breadboard.png
-  alt: Memory board with the 2114 SRAM, switches and registers labeled
+  alt: Breadboard implementation with labeled components and functional blocks.
 - src: /assets/RAM-FBD.png
-  alt: Block diagram showing the data and control paths for the SRAM
+  alt: Functional block diagram illustrating the memory and control circuitry.
 files:
-- label: Report
+- label: Project report
   href: /reports/RAM-Report.pdf
 ---
 
-The 2114 SRAM chip I used for [ECE 150, Digital Logic Design](https://cooper.edu/engineering/courses/electrical-and-computer-engineering-undergraduate/ece-150) stores only four bits at each address. To save all eight switch positions with one button press, I designed a Moore state machine that splits the byte into two words and writes them to separate addresses. A read reverses the process, loading both words into registers so the LEDs can display the full byte at once.
+For my second project in ECE 150 (Digital Logic Design), I designed a memory circuit around the 2114 SRAM chip. Since each memory address stores only four bits, writing an entire byte required splitting the input into two 4-bit words and storing them at separate addresses.
 
-I tested the circuit by saving a pattern, waiting for the completion tone, and changing the switches before pressing Read. That way, I could tell immediately whether the LEDs were showing the stored value or the current switch positions.
+To coordinate these operations, I implemented a six-state Moore finite-state machine using D flip-flops and combinational logic. The state machine sequences the address, chip select, and write enable signals according to the selected operation. During a read cycle, the two words are loaded into separate parallel-output registers, allowing the complete byte to be displayed simultaneously on an array of LEDs.
+
+I also implemented button debouncing using capacitors and Schmitt triggers, along with additional logic to prevent subsequent button presses from interrupting an active memory operation. A speaker and indicator LEDs provide feedback upon completion of each read or write cycle.
+
+The accompanying report includes the state transition diagrams, Boolean expressions, circuit schematics, and physical implementation.

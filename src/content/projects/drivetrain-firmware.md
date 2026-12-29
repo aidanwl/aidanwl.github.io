@@ -8,12 +8,19 @@ tags:
 - Robotics
 status: Ongoing
 summary: Low-level C firmware to drive motors and read encoders in Cooper’s Autonomy Lab.
-intro: I write motor control firmware for the autonomous vehicle that Cooper’s Autonomy Lab is building for the Intelligent Ground Vehicle Competition (IGVC).
+intro: As part of Cooper’s Autonomy Lab, I develop embedded firmware for the drivetrain of an autonomous vehicle being built for the Intelligent Ground Vehicle Competition (IGVC).
 source: https://github.com/hoseony/AutonomyLab-Firmware/pull/8
+files:
+- label: Fall 2026 project report
+  href: /reports/IGVC-Drivetrain-Fall-2026.pdf
 ---
 
-To test the drivetrain independently of the rest of the vehicle, we set up a DC motor and two encoders on the bench. We used an absolute encoder as a hand-operated throttle and an incremental encoder to measure the speed and direction of the motor shaft.
+During the fall of 2026, I worked alongside Hoseon Yu and Tanzeem Hasan to develop the motor control and sensing subsystem for our autonomous vehicle. Our goal was to establish an interface between the vehicle’s high-level navigation software and its physical drivetrain, allowing the vehicle to control its motors and monitor their motion. We chose to develop our peripheral drivers at the register level to gain a deeper understanding of the RP2350’s architecture and exercise greater control over hardware configuration and timing.
 
-I wrote the C firmware that reads the throttle’s position through the RP2350’s programmable I/O. After checking the encoder’s status and parity bits, the firmware uses the angle to set the motor’s direction and PWM duty cycle.
+My work focused on developing low-level drivers in C for the RP2350 microcontroller. I implemented a driver for the Cytron MD30C motor controller, using pulse-width modulation (PWM) to regulate motor output. I also developed an interface for the EMS22A absolute encoder using the RP2350’s programmable I/O (PIO) to acquire and validate steering position measurements.
 
-We ran the motor in both directions and monitored shaft speed over a serial connection. In this open-loop test, only the throttle position determined the motor command. The next step is to use the measured speed to compensate for changes in load.
+To test these components together, I integrated our drivers into a FreeRTOS application that used the absolute encoder as a throttle while an incremental encoder measured motor speed and direction. We successfully demonstrated bidirectional motor operation and monitored motor behavior in real time over USB serial.
+
+The subsystem currently operates in an open-loop configuration. Future work includes implementing closed-loop speed control using encoder feedback and establishing CAN communication with the vehicle’s central controller.
+
+The report below documents our firmware architecture, hardware configuration, experimental results, and individual contributions throughout the Fall 2026 semester.

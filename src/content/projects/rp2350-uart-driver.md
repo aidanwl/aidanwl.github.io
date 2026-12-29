@@ -5,11 +5,18 @@ order: 80
 type: Research
 tags:
 - Embedded Systems
-summary: A bare-metal UART driver written in C using the RP2350’s hardware registers.
-intro: I wrote a C driver for the Raspberry Pi Pico 2 so firmware can exchange serial data with other devices through the RP2350’s UART.
+summary: A register-level UART driver written in C for the RP2350.
+intro: A UART driver developed in C for the RP2350 microcontroller to support bidirectional serial communication.
 source: https://github.com/aidanwl/rp2350-uart-driver
+files:
+- label: Spring 2026 project report
+  href: /reports/RP2350-UART-Report.pdf
 ---
 
-For two devices to communicate over UART, they have to agree on how fast to send each bit. I used the Pico SDK to read the peripheral clock frequency, then calculated the integer and fractional divisors needed for the requested baud rate. The driver writes those values directly to the UART registers and configures each frame for eight data bits, no parity, and one stop bit.
+During the spring of 2026, my work in Cooper’s Autonomy Lab focused on developing a foundation in embedded firmware and communication protocols. Having primarily worked with the Raspberry Pi Pico SDK up to this point, I wanted to better understand how its peripheral libraries interacted with the underlying hardware.
 
-Once the link is configured, the driver can send bytes or strings and receive one byte at a time. A read normally waits for a byte to arrive. I added a separate check for incoming data so a program can keep doing other work while the line is quiet.
+To explore this, I developed a driver for the RP2350’s UART peripheral using its memory-mapped registers. I implemented the initialization routines to configure the baud rate, frame format, and transmit and receive buffers. The driver calculates the integer and fractional baud rate divisors from the peripheral clock frequency and uses polling to monitor the status of the hardware FIFOs. I retained the Pico SDK for GPIO configuration and clock frequency retrieval.
+
+I verified the driver’s transmit and receive functionality by establishing bidirectional communication between two microcontrollers. During testing, I used an oscilloscope to examine the transmitted signal and OpenOCD and GDB to inspect register values during execution. I then used a logic analyzer to capture and decode the UART signals, confirming that the baud rate and frame format were correctly configured and that both devices received the expected data.
+
+The report below documents my development and debugging workflow, the UART implementation, and the measurements used to verify its operation.

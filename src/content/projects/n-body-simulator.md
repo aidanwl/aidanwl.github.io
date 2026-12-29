@@ -7,10 +7,12 @@ tags:
 - Simulation
 - Software
 summary: An interactive orbit simulator written in C using Verlet integration and raylib.
-intro: This interactive simulation lets you add a planet, set its starting velocity, and watch how its path changes under gravity.
+intro: A two-dimensional gravitational simulator that models the motion of multiple celestial bodies under Newtonian gravity.
 source: https://github.com/aidanwl/nbody-sim
 ---
 
-Lucas Teichmann and I built the simulator in C for ECE 160 to explore how several bodies affect one another’s orbits. Adding a planet changes the gravitational forces on every body already on screen, so the simulator recalculates each body’s acceleration at every time step.
+For our final project in ECE 160, Lucas Teichmann and I developed an interactive gravitational simulator in C. Our goal was to visualize how the initial conditions of a gravitational system influence its evolution, from stable planetary orbits to more chaotic interactions between multiple bodies.
 
-We use Verlet integration to update the positions and raylib to draw the trajectories. For a simple comparison, start with just a star and a planet in a nearly circular orbit. Run the simulation again from the same position with a slightly lower sideways speed. The planet now swings closer to the star and follows a more elongated orbit.
+I implemented the simulation using Verlet integration to numerically solve the equations of motion. At each time step, the simulator calculates the gravitational acceleration of each body due to every other body in the system and updates their positions accordingly.
+
+Using raylib, I developed a graphical interface that allows users to create and modify celestial bodies, adjust the simulation speed, and visualize individual trajectories in real time. This makes it possible to observe how changes in mass, position, and velocity affect the orbital behavior of the system.
